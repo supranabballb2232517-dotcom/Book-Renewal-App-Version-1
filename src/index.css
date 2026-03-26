@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-body: "Libre Baskerville", serif;
+  --color-parchment: #fdfaf3;
+  --color-ink: #3a2a24;
+  --color-gold: #c5a059;
+  --color-wood: #5d4a3a;
+  --radius-medieval: 1.5rem;
+}
+
+body {
+  background-color: var(--color-wood);
+  background-image: radial-gradient(circle at center, #6d5a4a 0%, #4a3728 100%);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  transition: background-color 0.5s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+.parchment {
+  background-color: var(--color-parchment);
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(220, 208, 184, 0.5);
+  position: relative;
+  border-radius: var(--radius-medieval);
+  overflow: hidden;
+}
+
+.parchment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  border: 1px solid var(--color-gold);
+  margin: 12px;
+  opacity: 0.2;
+  border-radius: calc(var(--radius-medieval) - 0.5rem);
+}
+
+.medieval-border {
+  border: 2px solid var(--color-gold);
+  padding: 2rem;
+  border-radius: calc(var(--radius-medieval) - 0.75rem);
+}
+
+.ink-button {
+  background-color: var(--color-ink);
+  color: var(--color-parchment);
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid var(--color-gold);
+  border-radius: 9999px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.ink-button:hover {
+  background-color: #4d3a33;
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.ink-button:active {
+  transform: scale(0.98);
+}
+
+.gold-text {
+  color: var(--color-gold);
+}
+
+.title-glow {
+  color: var(--color-gold);
+  letter-spacing: -0.02em;
+}
+
+.quill-input {
+  background: rgba(58, 42, 36, 0.03);
+  border: 1px solid rgba(58, 42, 36, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.quill-input:focus {
+  background: rgba(58, 42, 36, 0.05);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+}
+
+/* Custom scrollbar for medieval feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(58, 42, 36, 0.2);
+  border-radius: 10px;
+  border: 2px solid var(--color-wood);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(58, 42, 36, 0.4);
+}
+

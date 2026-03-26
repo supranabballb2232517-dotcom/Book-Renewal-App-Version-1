@@ -1,0 +1,5 @@
+{
+  "name": "The Scribe's Ledger",
+  "description": "A medieval-themed platform for tracking library book renewals and returns, ensuring students avoid fines with timely reminders.",
+  "requestFramePermissions": []
+}

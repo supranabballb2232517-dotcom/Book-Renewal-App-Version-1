@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A student user of the platform.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "A book issued by a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "issueDate": { "type": "string", "format": "date-time" },
+        "renewalCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["issued", "returned"] },
+        "nextActionDate": { "type": "string", "format": "date-time" },
+        "finalReturnDate": { "type": "string", "format": "date-time" },
+        "lastRenewalDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "author", "issueDate", "renewalCount", "status", "nextActionDate", "finalReturnDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/books/{bookId}": {
+      "schema": "Book",
+      "description": "Collection of issued books."
+    }
+  }
+}
